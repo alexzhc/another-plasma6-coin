@@ -85,7 +85,7 @@ ColumnLayout {
         width: wrapper.width
         font.pixelSize: pixelFontVar
         font.bold: true
-        color: Plasmoid.configuration.textColor || Kirigami.Theme.textColor
+        color: Plasmoid.configuration.priceColor || Kirigami.Theme.textColor
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         text: "X"
@@ -100,7 +100,7 @@ ColumnLayout {
             if (displayedPrice === "Err") {
                 return Plasmoid.configuration.errorColor || Kirigami.Theme.negativeTextColor;
             }
-            return Plasmoid.configuration.textColor || Kirigami.Theme.textColor;
+            return Plasmoid.configuration.coinNameColor || Kirigami.Theme.textColor;
         }
         font.bold: Plasmoid.configuration.textBold
         font.capitalization: Font.AllUppercase
@@ -118,7 +118,7 @@ ColumnLayout {
             if (displayedPrice === "Err") {
                 return Plasmoid.configuration.errorColor || Kirigami.Theme.negativeTextColor;
             }
-            return Plasmoid.configuration.textColor || Kirigami.Theme.textColor;
+            return Plasmoid.configuration.priceColor || Kirigami.Theme.textColor;
         }
         font.bold: Plasmoid.configuration.textBold
         font.capitalization: Font.AllUppercase
@@ -136,7 +136,7 @@ ColumnLayout {
             if (displayedPrice === "Err") {
                 return Plasmoid.configuration.errorColor || Kirigami.Theme.negativeTextColor;
             }
-            return Plasmoid.configuration.textColor || Kirigami.Theme.textColor;
+            return Plasmoid.configuration.priceColor || Kirigami.Theme.textColor;
         }
         font.bold: Plasmoid.configuration.textBold
         font.capitalization: Font.AllUppercase
@@ -173,7 +173,7 @@ ColumnLayout {
             if (displayedPrice === "Err") {
                 return Plasmoid.configuration.errorColor || Kirigami.Theme.negativeTextColor;
             }
-            return Plasmoid.configuration.textColor || Kirigami.Theme.textColor;
+            return Plasmoid.configuration.priceColor || Kirigami.Theme.textColor;
         }
         duration: 1000
     }
@@ -187,7 +187,7 @@ ColumnLayout {
 
     Timer {
         id: autoUpdateTimer
-        interval: Plasmoid.configuration.timeRefresh * 60000 // Convert from minutes to milliseconds
+        interval: Plasmoid.configuration.timeRefresh * 1000 // Convert from seconds to milliseconds
         repeat: true
         running: Plasmoid.configuration.enabled
         onTriggered: {

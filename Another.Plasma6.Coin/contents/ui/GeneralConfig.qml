@@ -31,6 +31,7 @@ Item {
     }
 
     property alias cfg_enabled: enabledCheckBox.checked
+    property alias cfg_apiUrl: apiUrlField.text
     property alias cfg_fontSize: fontsizedefault.value
     property alias cfg_textBold: boldTextCkeck.checked
     property alias cfg_coinName: cryptoValue.coinName
@@ -41,7 +42,8 @@ Item {
     property alias cfg_priceMultiplier: priceMultiplierField.text
     property alias cfg_useThousandsSeparator: thousandsSeparatorCheckBox.checked
     property alias cfg_swapCommasDots: swapCommasDotsCheckBox.checked
-    property alias cfg_textColor: textColorField.text
+    property alias cfg_priceColor: priceColorField.text
+    property alias cfg_coinNameColor: coinNameColorField.text
     property alias cfg_timeRefresh: timeRefreshSpinBox.value
     property alias cfg_blinkRefresh: blinkRefreshCheckBox.checked
 
@@ -74,6 +76,20 @@ Item {
                     onCheckedChanged: { configurationChanged() }
                     ToolTip.visible: hovered
                     ToolTip.text: i18n("Enable or disable the applet. If disabled, a \"X\" will be displayed.")
+                }
+
+                // API Url
+                Label {
+                    Layout.minimumWidth: root.width / 2
+                    text: i18n("API Url:")
+                    horizontalAlignment: Label.AlignRight
+                }
+                TextField {
+                    id: apiUrlField
+                    text: "https://api.binance.com"
+                    onTextChanged: configurationChanged()
+                    ToolTip.visible: hovered
+                    ToolTip.text: i18n("Binance API Url. If you are blocked in your region, use an Nginx reverse proxy.")
                 }
 
                 // Font size
@@ -279,15 +295,29 @@ Item {
                     ToolTip.text: i18n("Swap commas for dots and vice-versa to match usage in each country.")
                 }
 
-                // Text Color
+                // Price Color
                 Label {
                     Layout.minimumWidth: root.width / 2
-                    text: i18n("Text Color:")
+                    text: i18n("Price Color:")
                     horizontalAlignment: Label.AlignRight
                 }
                 TextField {
-                    id: textColorField
-                    text: "#000000"
+                    id: priceColorField
+                    text: "lime"
+                    onTextChanged: configurationChanged()
+                    ToolTip.visible: hovered
+                    ToolTip.text: i18n("Use color names (red, yellowgreen) or HEX code (#ffff00 for yellow). Leave empty to use the theme's default color. Tips in README at https://github.com/bitcoin-crazy/another-plasma6-coin")
+                }
+
+                // Coin Name Color
+                Label {
+                    Layout.minimumWidth: root.width / 2
+                    text: i18n("Coin Name Color:")
+                    horizontalAlignment: Label.AlignRight
+                }
+                TextField {
+                    id: coinNameColorField
+                    text: "gold"
                     onTextChanged: configurationChanged()
                     ToolTip.visible: hovered
                     ToolTip.text: i18n("Use color names (red, yellowgreen) or HEX code (#ffff00 for yellow). Leave empty to use the theme's default color. Tips in README at https://github.com/bitcoin-crazy/another-plasma6-coin")
@@ -296,18 +326,18 @@ Item {
                 // Time Refresh
                 Label {
                     Layout.minimumWidth: root.width / 2
-                    text: i18n("Time Refresh (minutes):")
+                    text: i18n("Time Refresh (seconds):")
                     horizontalAlignment: Label.AlignRight
                 }
                 SpinBox {
                     id: timeRefreshSpinBox
                     from: 1
-                    to: 60
+                    to: 3600
                     value: 10
                     stepSize: 1
                     onValueChanged: configurationChanged()
                     ToolTip.visible: hovered
-                    ToolTip.text: i18n("Minutes to refresh the coin value. Valid range: 1–60.")
+                    ToolTip.text: i18n("Seconds to refresh the coin value. Valid range: 1–3600.")
                 }
 
                 // Blink Refresh

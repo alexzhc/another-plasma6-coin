@@ -9,6 +9,8 @@
 
 version=$(cat Another.Plasma6.Coin/metadata.json | grep '"Version": ' | cut -d: -f2 | tr -d '[", ]')
 
+rm -v Another.Plasma6.Coin-$version.tar.xz
+
 tar -cvJf Another.Plasma6.Coin-$version.tar.xz Another.Plasma6.Coin/
 
 echo " "

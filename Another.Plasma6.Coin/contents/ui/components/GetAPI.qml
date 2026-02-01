@@ -1,4 +1,4 @@
-/*
+ /*
  * SPDX-FileCopyrightText: Copyright 2025 zayronxio
  * SPDX-FileCopyrightText: Copyright 2025 bitcoin-crazy
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -10,7 +10,7 @@ Item {
     property string coinName: ""
     property string currencyAbbreviation: ""
     property int decimalPlaces: 2
-    property int refreshRate: Plasmoid.configuration.timeRefresh || 3 // Refresh rate in minutes, linked to config
+    property int refreshRate: Plasmoid.configuration.timeRefresh || 3 // Refresh rate in seconds, linked to config
     property var price: null // Set no initial price
     property bool inErrorState: false
 
@@ -21,7 +21,7 @@ Item {
         if (coinName === "" || currencyAbbreviation === "")
             return;
 
-        const url = "https://api.binance.com/api/v3/ticker/price?symbol=" + coinName + currencyAbbreviation;
+        const url = "http://api.binance.kr:59162/api/v3/ticker/price?symbol=" + coinName + currencyAbbreviation;
         updateAPI(url);
     }
 
@@ -76,7 +76,7 @@ Item {
 
     Timer {
         id: updateTimer
-        interval: refreshRate * 60000 // Convert from minutes to milliseconds
+        interval: refreshRate * 1000 // Convert from seconds to milliseconds
         repeat: true
         running: true
         onTriggered: updatePrice()
